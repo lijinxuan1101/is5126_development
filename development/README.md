@@ -38,9 +38,9 @@ API_URL = "http://127.0.0.1:8000"
 ### Run backend and frontend (recommended, two terminals)
 
 ```
-# Terminal 1 (backend)
+# Terminal 1 (backend)![1761934812856](image/README/1761934812856.png)
 uvicorn development.app.main:app --host 127.0.0.1 --port 8000 --reload
 
 # Terminal 2 (frontend)
-streamlit run development/ui/streamlit_app.py
+![1761934483779](image/README/1761934483779.png)
 ```

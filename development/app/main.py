@@ -177,8 +177,10 @@ async def predict(req: PredictRequest):
         return {"success": False, "error": str(e)}
 
 
-# Data browsing endpoints (read-only)
-DATA_PATH = os.path.join("development", "data", "email_features.json")
+# Data browsing endpoints (read-only) — resolve relative to this file
+_APP_DIR = os.path.dirname(os.path.abspath(__file__))
+_DEV_DIR = os.path.dirname(_APP_DIR)
+DATA_PATH = os.path.join(_DEV_DIR, "data", "email_features.json")
 
 
 @app.get("/data/emails")

@@ -14,11 +14,14 @@ st.caption("Apple-style stacked notifications; generated when you Receive Email 
 # Paths
 def data_dir():
     current_dir = os.path.dirname(os.path.abspath(__file__))  # .../ui/pages
-    return os.path.join(os.path.dirname(current_dir), "data")
+    ui_dir = os.path.dirname(current_dir)  # .../ui
+    dev_dir = os.path.dirname(ui_dir)  # .../development
+    return os.path.join(dev_dir, "data")
 
 
 def notif_path():
-    return os.path.join(data_dir(), "notifications.json")
+    # New location: development/data/notifications/events.json (mirror calendar structure)
+    return os.path.join(data_dir(), "notifications", "events.json")
 
 
 def load_notifications():
@@ -27,6 +30,17 @@ def load_notifications():
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
+        # Backward compatibility/migration from old paths
+        old_flat = os.path.join(data_dir(), "notifications.json")
+        old_entries = os.path.join(data_dir(), "notifications", "entries.json")
+        for old_path in (old_flat, old_entries):
+            if os.path.exists(old_path):
+                with open(old_path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as wf:
+                    json.dump(data, wf, ensure_ascii=False, indent=2)
+                return data
     except Exception as e:
         st.error(f"Failed to load notifications: {e}")
     return []
@@ -34,7 +48,7 @@ def load_notifications():
 
 def save_notifications(items):
     try:
-        os.makedirs(data_dir(), exist_ok=True)
+        os.makedirs(os.path.dirname(notif_path()), exist_ok=True)
         with open(notif_path(), "w", encoding="utf-8") as f:
             json.dump(items, f, ensure_ascii=False, indent=2)
         return True
@@ -138,5 +152,7 @@ if notifs:
         render_card(n, i)
 else:
     st.info("No notifications yet. Go to Receive Email and pick a record with event_type = 'notification'.")
+
+
 
 

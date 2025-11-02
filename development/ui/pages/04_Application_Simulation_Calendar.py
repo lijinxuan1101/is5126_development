@@ -12,9 +12,8 @@ st.caption("Create events and visualize them on a timeline")
 
 
 def calendar_path():
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    ui_dir = os.path.dirname(os.path.dirname(current_dir))  # .../ui
-    # New location: development/data/calendar/events.json
+    current_dir = os.path.dirname(os.path.abspath(__file__))  # .../ui/pages
+    ui_dir = os.path.dirname(current_dir)  # .../ui
     return os.path.join(os.path.dirname(ui_dir), "data", "calendar", "events.json")
 
 
@@ -24,10 +23,12 @@ def load_events():
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
-        # Backward compatibility: migrate from old path if present
+        # migrate old file if exists
         current_dir = os.path.dirname(os.path.abspath(__file__))
-        ui_dir = os.path.dirname(os.path.dirname(current_dir))
-        old_path = os.path.join(os.path.dirname(ui_dir), "data", "calendar.json")
+        pages_dir = os.path.dirname(current_dir)
+        ui_dir = os.path.dirname(pages_dir)
+        dev_dir = os.path.dirname(ui_dir)
+        old_path = os.path.join(dev_dir, "data", "calendar.json")
         if os.path.exists(old_path):
             with open(old_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -135,5 +136,7 @@ if events:
         st.error(f"Render timeline failed: {e}")
 else:
     st.info("No events yet. Use the form above to add one.")
+
+
 
 

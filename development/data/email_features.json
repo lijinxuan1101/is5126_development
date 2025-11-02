@@ -131,5 +131,39 @@
     "contains_links":false,
     "contains_attachments":false,
     "financial_amount":null
+  },
+  {
+    "email_text":"Subject: Last chance: Warehouse clearance\n\nBody: Final hours of biggest sale. Up to 80% off: example.com\/3917 Ends {time}.",
+    "scheduled_datetime":null,
+    "date_text":null,
+    "date_from":null,
+    "date_to":null,
+    "time_from":null,
+    "time_to":null,
+    "has_complete_datetime":false,
+    "location":null,
+    "meeting_url":null,
+    "maps_url":null,
+    "coordinates":null,
+    "location_type":"none",
+    "event_type":"final",
+    "event_confidence":0.8,
+    "urgency_level":"high",
+    "urgency_score":0.9,
+    "urgency_indicators":[
+      "Final hours",
+      "last chance"
+    ],
+    "recurrence_pattern":"none",
+    "recurrence_text":null,
+    "action_required":"click",
+    "action_deadline":null,
+    "action_confidence":0.7,
+    "action_phrases":[
+      "Ends"
+    ],
+    "contains_links":true,
+    "contains_attachments":false,
+    "financial_amount":"up to 80% off"
   }
 ]
